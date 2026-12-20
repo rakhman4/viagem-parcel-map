@@ -29,3 +29,8 @@ p {
     flex: 1;
     min-height: 0;
 }
+
+#parcel-details {
+    margin-top: 8px;
+    white-space: pre-line;
+}

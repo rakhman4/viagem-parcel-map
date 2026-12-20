@@ -16,3 +16,42 @@ L.tileLayer
     attribution: '<a href="https://www.cuzk.gov.cz/">ČÚZK</a>',
   })
   .addTo(map);
+
+const parcelDetails = document.getElementById("parcel-details");
+let latestRequest = 0;
+
+function showParcelDetails(message) {
+  parcelDetails.textContent = message;
+  map.invalidateSize();
+}
+
+map.on("click", async (event) => {
+  const requestId = ++latestRequest;
+  showParcelDetails("Loading parcel details...");
+
+  try {
+    const response = await fetch(
+      `api/parcel.php?lat=${event.latlng.lat}&lon=${event.latlng.lng}`,
+    );
+    const parcel = await response.json();
+
+    // Only the most recent click is allowed to update the details.
+    if (requestId !== latestRequest) {
+      return;
+    }
+
+    if (!response.ok) {
+      showParcelDetails(parcel.error || "Could not load parcel details.");
+      return;
+    }
+
+    const area = parcel.areaM2 === null ? "Not available" : `${parcel.areaM2} m²`;
+    showParcelDetails(
+      `Parcel number: ${parcel.parcelNumber}\nCadastral area: ${parcel.cadastralArea}\nArea: ${area}`,
+    );
+  } catch {
+    if (requestId === latestRequest) {
+      showParcelDetails("Could not load parcel details. Please try again.");
+    }
+  }
+});

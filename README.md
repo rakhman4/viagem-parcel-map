@@ -25,7 +25,7 @@ Leaflet 1.9.4 is loaded from a CDN. OpenStreetMap provides the background, and C
 
 Only map images for the current view are requested. There is no bulk parcel download or frontend build step. The map library, background, and parcel imagery need internet access.
 
-This checkpoint displays the map only. Clicking a parcel will be connected to the existing PHP API in the next checkpoint. Check panning, zooming, visible source attribution, and alignment of parcel outlines with the background.
+Click a parcel to display its number, cadastral area, and area in square metres above the map. A loading message appears during the lookup. API errors or a failed request replace the details with an error message. If multiple parcels are clicked quickly, only the most recent click can update the panel. An unavailable area is displayed as "Not available".
 
 References:
 
@@ -46,7 +46,7 @@ Open [a sample parcel lookup](http://127.0.0.1:8000/api/parcel.php?lat=50.437&lo
 | 405 | A method other than GET was used |
 | 502 | The upstream request failed or returned unusable parcel data |
 
-Verification: check the sample lookup, omit the coordinates to get 400, and use `lat=0&lon=0` to get 404. The map display currently runs independently; click-to-lookup integration is a later checkpoint.
+Verification: check the sample lookup, omit the coordinates to get 400, and use `lat=0&lon=0` to get 404. To check the map integration, open the map through the PHP server on port 8000, click inside a parcel, and confirm the three details appear. Click another parcel and check that the details update. Check that the panel shows a loading message while waiting and a useful error if the request fails. VS Code Live Server does not execute PHP; use the PHP server for this check.
 
 ## Endpoint selection
 
