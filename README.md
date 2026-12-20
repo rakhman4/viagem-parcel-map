@@ -17,6 +17,23 @@ On this Windows installation, PHP can also be started using its full path:
 & "C:\Users\rahma\Tools\php\php.exe" -S 127.0.0.1:8000 -t public
 ```
 
+## Map display
+
+Open [the map](http://127.0.0.1:8000/) after starting the PHP server. It starts at the Jičín location checked through the parcel API. Pan and zoom using the mouse, touch controls, or the map buttons.
+
+Leaflet 1.9.4 is loaded from a CDN. OpenStreetMap provides the background, and CUZK's INSPIRE WMS layer `CP.CadastralParcel` provides parcel outlines and numbers. The live WMS capabilities advertise EPSG:3857 and parcel detail up to scale 1:25,000. Parcel detail disappears at wider scales; the street-map background remains visible.
+
+Only map images for the current view are requested. There is no bulk parcel download or frontend build step. The map library, background, and parcel imagery need internet access.
+
+This checkpoint displays the map only. Clicking a parcel will be connected to the existing PHP API in the next checkpoint. Check panning, zooming, visible source attribution, and alignment of parcel outlines with the background.
+
+References:
+
+- [Leaflet installation and the 1.9.4 CDN snippets](https://leafletjs.com/install.html)
+- [Live CUZK WMS capabilities](https://services.cuzk.gov.cz/wms/inspire-cp-wms.asp?service=WMS&version=1.3.0&request=GetCapabilities)
+- [CUZK parcel-viewing service documentation](https://services.cuzk.gov.cz/doc/inspire-cp-view.pdf)
+- [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
+
 ## Parcel API
 
 Open [a sample parcel lookup](http://127.0.0.1:8000/api/parcel.php?lat=50.437&lon=15.351) after starting the server. The endpoint accepts `lat` and `lon` as decimal degrees and returns JSON containing `parcelNumber`, `cadastralArea`, and `areaM2`. Area values from CUZK are interpreted as square metres. An unavailable area is returned as `null`.
@@ -29,7 +46,7 @@ Open [a sample parcel lookup](http://127.0.0.1:8000/api/parcel.php?lat=50.437&lo
 | 405 | A method other than GET was used |
 | 502 | The upstream request failed or returned unusable parcel data |
 
-Verification: check the sample lookup, omit the coordinates to get 400, and use `lat=0&lon=0` to get 404. The map interface is a later stage.
+Verification: check the sample lookup, omit the coordinates to get 400, and use `lat=0&lon=0` to get 404. The map display currently runs independently; click-to-lookup integration is a later checkpoint.
 
 ## Endpoint selection
 
