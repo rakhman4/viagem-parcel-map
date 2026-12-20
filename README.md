@@ -1,6 +1,36 @@
 # viagem-parcel-map
 PHP web application for exploring cadastral parcels in Jičín.
 
+## Run locally
+
+Requires PHP 8.2 or newer with the cURL and SimpleXML extensions, a working HTTPS certificate trust store, and internet access to CUZK. No database or package installation is needed for the current backend.
+
+From the project directory:
+
+```sh
+php -S 127.0.0.1:8000 -t public
+```
+
+On this Windows installation, PHP can also be started using its full path:
+
+```powershell
+& "C:\Users\rahma\Tools\php\php.exe" -S 127.0.0.1:8000 -t public
+```
+
+## Parcel API
+
+Open [a sample parcel lookup](http://127.0.0.1:8000/api/parcel.php?lat=50.437&lon=15.351) after starting the server. The endpoint accepts `lat` and `lon` as decimal degrees and returns JSON containing `parcelNumber`, `cadastralArea`, and `areaM2`. Area values from CUZK are interpreted as square metres. An unavailable area is returned as `null`.
+
+| HTTP status | Meaning |
+| --- | --- |
+| 200 | Parcel details returned |
+| 400 | Missing, invalid, or out-of-range coordinates |
+| 404 | No parcel found at the requested location |
+| 405 | A method other than GET was used |
+| 502 | The upstream request failed or returned unusable parcel data |
+
+Verification: check the sample lookup, omit the coordinates to get 400, and use `lat=0&lon=0` to get 404. The map interface is a later stage.
+
 ## Endpoint selection
 
 1. The assignment requires parcel information to appear after a map click.

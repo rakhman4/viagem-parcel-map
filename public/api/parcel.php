@@ -1,10 +1,32 @@
 <?php
 
-// For this first checkpoint, look up one fixed location in Jicin.
-// EPSG:4326 uses latitude followed by longitude in this GML request.
+header('Content-Type: application/json; charset=utf-8');
+
+function sendError($status, $message)
+{
+    http_response_code($status);
+    echo json_encode(['error' => $message]);
+    exit;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+    header('Allow: GET');
+    sendError(405, 'Use GET to look up a parcel.');
+}
+
+$latitude = filter_var($_GET['lat'] ?? '', FILTER_VALIDATE_FLOAT);
+$longitude = filter_var($_GET['lon'] ?? '', FILTER_VALIDATE_FLOAT);
+
+if ($latitude === false || $longitude === false
+    || $latitude < -90 || $latitude > 90
+    || $longitude < -180 || $longitude > 180) {
+    sendError(400, 'Provide valid lat (-90 to 90) and lon (-180 to 180).');
+}
+
+// GML EPSG:4326 uses latitude followed by longitude.
 $point = '<gml:Point srsName="http://www.opengis.net/def/crs/EPSG/0/4326" '
     . 'xmlns:gml="http://www.opengis.net/gml/3.2">'
-    . '<gml:pos>50.437 15.351</gml:pos>'
+    . '<gml:pos>' . $latitude . ' ' . $longitude . '</gml:pos>'
     . '</gml:Point>';
 
 $query = http_build_query([
@@ -31,10 +53,44 @@ $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
 
 if ($response === false || $status !== 200) {
     error_log('CUZK request failed: HTTP ' . $status . ' ' . curl_error($request));
-    http_response_code(502);
-    header('Content-Type: text/plain; charset=utf-8');
-    exit('Could not retrieve parcel data from CUZK.');
+    sendError(502, 'Could not retrieve parcel data from CUZK.');
 }
 
-header('Content-Type: application/xml; charset=utf-8');
-echo $response;
+// Read the XML locally; external documents are not needed.
+libxml_use_internal_errors(true);
+$parcel = simplexml_load_string($response, SimpleXMLElement::class, LIBXML_NONET);
+libxml_clear_errors();
+
+if ($parcel === false) {
+    sendError(502, 'CUZK returned invalid XML.');
+}
+
+if ($parcel->getName() === 'FeatureCollection' && (string) $parcel['numberReturned'] === '0') {
+    sendError(404, 'No parcel found at this location.');
+}
+
+if ($parcel->getName() !== 'CadastralParcel') {
+    sendError(502, 'CUZK returned unexpected parcel data.');
+}
+
+$fields = $parcel->children('http://inspire.ec.europa.eu/schemas/cp/4.0');
+$zoning = $fields->zoning->attributes('http://www.w3.org/1999/xlink');
+
+$number = (string) $fields->label;
+$cadastralArea = (string) ($zoning['title'] ?? '');
+$areaText = trim((string) $fields->areaValue);
+$area = $areaText === '' ? null : filter_var($areaText, FILTER_VALIDATE_FLOAT);
+
+if ($number === '' || $cadastralArea === '') {
+    sendError(502, 'CUZK returned incomplete parcel details.');
+}
+
+if ($area === false || ($area !== null && $area < 0)) {
+    sendError(502, 'CUZK returned an invalid parcel area.');
+}
+
+echo json_encode([
+    'parcelNumber' => $number,
+    'cadastralArea' => $cadastralArea,
+    'areaM2' => $area,
+], JSON_UNESCAPED_UNICODE);
