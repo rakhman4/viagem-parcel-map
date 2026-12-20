@@ -1,3 +1,5 @@
+const parcelMinZoom = 17;
+
 const areas = {
   jicin: [50.437, 15.351],
   holin: [50.451, 15.324],
@@ -5,7 +7,7 @@ const areas = {
   popovice: [50.414, 15.369],
 };
 const areaSelect = document.getElementById("area-select");
-const map = L.map("map").setView(areas[areaSelect.value], 16);
+const map = L.map("map").setView(areas[areaSelect.value], parcelMinZoom);
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
@@ -19,6 +21,8 @@ L.tileLayer
     version: "1.3.0",
     format: "image/png",
     transparent: true,
+    minZoom: parcelMinZoom,
+    updateWhenIdle: true,
     maxZoom: 19,
     attribution: '<a href="https://www.cuzk.gov.cz/">ČÚZK</a>',
   })
@@ -35,11 +39,15 @@ function showParcelDetails(message) {
 areaSelect.addEventListener("change", () => {
   latestRequest++;
   showParcelDetails("Click a parcel to view its details.");
-  map.setView(areas[areaSelect.value], 16);
+  map.setView(areas[areaSelect.value], parcelMinZoom);
 });
 
 map.on("click", async (event) => {
   const requestId = ++latestRequest;
+  if (map.getZoom() < parcelMinZoom) {
+    showParcelDetails("Zoom in to see parcels and select one.");
+    return;
+  }
   showParcelDetails("Loading parcel details...");
 
   try {

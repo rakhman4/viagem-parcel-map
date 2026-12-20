@@ -21,7 +21,11 @@ On this Windows installation, PHP can also be started using its full path:
 
 Open [the map](http://127.0.0.1:8000/) after starting the PHP server. It starts at the Jičín location checked through the parcel API. Pan and zoom using the mouse, touch controls, or the map buttons.
 
-Leaflet 1.9.4 is loaded from a CDN. OpenStreetMap provides the background, and CUZK's INSPIRE WMS layer `CP.CadastralParcel` provides parcel outlines and numbers. The live WMS capabilities advertise EPSG:3857 and parcel detail up to scale 1:25,000. Parcel detail disappears at wider scales; the street-map background remains visible.
+Leaflet 1.9.4 is loaded from a CDN. OpenStreetMap provides the background, and CUZK's INSPIRE WMS layer `CP.CadastralParcel` provides parcel outlines and numbers. The live WMS capabilities advertise EPSG:3857 and parcel detail up to scale 1:25,000.
+
+The application displays the parcel overlay at zoom levels 17-19. Zoom 17 is a readability choice: it is one level closer than the previous starting view, where dense parcel lines were difficult to distinguish. At lower zoom levels the background remains visible, and Leaflet does not request new parcel WMS tiles. Each selected area opens at zoom 17. This allows wide views, including a district overview, without loading dense parcel detail or full parcel geometries.
+
+The parcel layer uses `updateWhenIdle: true`, so new parcel images are requested after panning ends. Clicking below zoom 17 displays a prompt to zoom in and makes no PHP lookup. At zoom 17 or above, the existing click-to-details lookup works as before.
 
 Only map images for the current view are requested. There is no bulk parcel download or frontend build step. The map library, background, and parcel imagery need internet access.
 
@@ -30,13 +34,14 @@ Click a parcel to display its number, cadastral area, and area in square metres 
 References:
 
 - [Leaflet installation and the 1.9.4 CDN snippets](https://leafletjs.com/install.html)
+- [Leaflet 1.9.4 tile-layer zoom and loading options](https://leafletjs.com/reference-1.9.4.html#gridlayer)
 - [Live CUZK WMS capabilities](https://services.cuzk.gov.cz/wms/inspire-cp-wms.asp?service=WMS&version=1.3.0&request=GetCapabilities)
 - [CUZK parcel-viewing service documentation](https://services.cuzk.gov.cz/doc/inspire-cp-view.pdf)
 - [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
 
 ## Verified cadastral areas
 
-The area selector provides navigation points for Jičín and three additional cadastral areas in the Jičín district. Selecting an area moves the map to its verified point at zoom 16, clears the previous details, and prevents an earlier pending lookup from restoring them. Click a parcel to load details through the same PHP endpoint.
+The area selector provides navigation points for Jičín and three additional cadastral areas in the Jičín district. Selecting an area moves the map to its verified point at zoom 17, clears the previous details, and prevents an earlier pending lookup from restoring them. Click a parcel to load details through the same PHP endpoint.
 
 The live services already cover these areas. The selector is a navigation shortcut; it does not filter or clip parcels to administrative boundaries. The points below are manually chosen locations inside the areas, not calculated cadastral centroids.
 
@@ -47,7 +52,7 @@ The live services already cover these areas. The selector is a navigation shortc
 | [Robousy](https://www.cuzk.gov.cz/Dokument.aspx?AKCE=META%3ASESTAVA%3AMDR002_XSLT%3AWEBCUZK_ID%3A740225) | 740225 | 50.438, 15.397 | 820/102 | 3271 |
 | [Popovice u Jičína](https://cuzk.gov.cz/Dokument.aspx?AKCE=META%3ASESTAVA%3AMDR002_XSLT%3AWEBCUZK_ID%3A725838) | 725838 | 50.414, 15.369 | 92/14 | 11150 |
 
-The sample lookups were checked against the live service on 20 December 2026. Values can change as the source data changes. To repeat a lookup, call `api/parcel.php?lat=LATITUDE&lon=LONGITUDE` using a navigation point above. For a visual check, choose each area, wait for the imagery, then zoom and click inside several parcels.
+The sample lookups were checked against the live service on 20 December 2026. Values can change as the source data changes. To repeat a lookup, call `api/parcel.php?lat=LATITUDE&lon=LONGITUDE` using a navigation point above. For a visual check, choose each area, wait for the imagery, then zoom and click inside several parcels. Zoom out below the parcel-detail level: the outlines should disappear, the background should remain usable, and clicking should display the zoom-in prompt. Zoom out far enough to see the Jičín district, pan around it, then return to detail using the area selector. Browser smoothness and source response times still need an interactive check.
 
 ## Parcel API
 
