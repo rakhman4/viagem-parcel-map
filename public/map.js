@@ -28,6 +28,14 @@ L.tileLayer
   })
   .addTo(map);
 
+const selectedPoint = L.circleMarker(areas[areaSelect.value], {
+  radius: 7,
+  color: "#2563eb",
+  fillColor: "#fff",
+  fillOpacity: 1,
+  interactive: false,
+});
+
 const parcelDetails = document.getElementById("parcel-details");
 let latestRequest = 0;
 
@@ -38,12 +46,14 @@ function showParcelDetails(message) {
 
 areaSelect.addEventListener("change", () => {
   latestRequest++;
+  selectedPoint.remove();
   showParcelDetails("Click a parcel to view its details.");
   map.setView(areas[areaSelect.value], parcelMinZoom);
 });
 
 map.on("click", async (event) => {
   const requestId = ++latestRequest;
+  selectedPoint.remove();
   if (map.getZoom() < parcelMinZoom) {
     showParcelDetails("Zoom in to see parcels and select one.");
     return;
@@ -56,7 +66,6 @@ map.on("click", async (event) => {
     );
     const parcel = await response.json();
 
-    // Only the most recent click is allowed to update the details.
     if (requestId !== latestRequest) {
       return;
     }
@@ -66,6 +75,7 @@ map.on("click", async (event) => {
       return;
     }
 
+    selectedPoint.setLatLng(event.latlng).addTo(map);
     const area = parcel.areaM2 === null ? "Not available" : `${parcel.areaM2} m²`;
     showParcelDetails(
       `Parcel number: ${parcel.parcelNumber}\nCadastral area: ${parcel.cadastralArea}\nArea: ${area}`,
