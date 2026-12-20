@@ -1,3 +1,7 @@
+* {
+    box-sizing: border-box;
+}
+
 html,
 body {
     height: 100%;
@@ -8,35 +12,100 @@ body {
     display: flex;
     flex-direction: column;
     font-family: system-ui, sans-serif;
-    color: #172b3a;
+    color: #222;
 }
 
 header {
-    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+    padding: 18px 24px;
+    border-bottom: 1px solid #d0d0d0;
+    background: #fafafa;
+}
+
+.map-controls {
+    flex: 1 1 300px;
 }
 
 h1 {
-    margin: 0 0 4px;
-    font-size: 1.25rem;
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    font-weight: 600;
 }
 
 p {
     margin: 0;
-    line-height: 1.4;
+    line-height: 1.5;
+}
+
+.map-controls p {
+    color: #555;
+}
+
+.area-control {
+    margin-top: 12px;
+}
+
+label {
+    margin-right: 6px;
+}
+
+#area-select {
+    max-width: 100%;
+    width: 220px;
+    padding: 6px 8px;
+    min-height: 38px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    background: #fff;
+    font: inherit;
+}
+
+.parcel-panel {
+    flex: 0 1 300px;
+    padding-left: 20px;
+    border-left: 1px solid #ddd;
+}
+
+h2 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#parcel-details {
+    min-height: 4.5em;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
 }
 
 #map {
     flex: 1;
-    min-height: 0;
+    min-height: 220px;
 }
 
-#parcel-details {
-    margin-top: 8px;
-    white-space: pre-line;
-}
+@media (max-width: 680px) {
+    header {
+        gap: 14px;
+        padding: 14px 16px;
+    }
 
-#area-select {
-    margin-top: 8px;
-    font: inherit;
-    max-width: 100%;
+    label {
+        display: block;
+        margin: 0 0 6px;
+    }
+
+    #area-select {
+        width: 100%;
+    }
+
+    .parcel-panel {
+        flex-basis: 100%;
+        padding: 12px 0 0;
+        border-left: 0;
+        border-top: 1px solid #ddd;
+    }
 }

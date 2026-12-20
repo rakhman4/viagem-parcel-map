@@ -13,18 +13,23 @@
 </head>
 <body>
     <header>
-        <h1>Jičín parcel map</h1>
-        <p>Pan and zoom to explore. Zoom in to see parcel boundaries and numbers.</p>
-        <p>
-            <label for="area-select">Go to cadastral area:</label>
-            <select id="area-select">
-                <option value="jicin">Jičín</option>
-                <option value="holin">Holín</option>
-                <option value="robousy">Robousy</option>
-                <option value="popovice">Popovice u Jičína</option>
-            </select>
-        </p>
-        <p id="parcel-details">Click a parcel to view its details.</p>
+        <div class="map-controls">
+            <h1>Jičín parcel map</h1>
+            <p>Zoom in and click a parcel to see its details.</p>
+            <div class="area-control">
+                <label for="area-select">Area:</label>
+                <select id="area-select">
+                    <option value="jicin">Jičín</option>
+                    <option value="holin">Holín</option>
+                    <option value="robousy">Robousy</option>
+                    <option value="popovice">Popovice u Jičína</option>
+                </select>
+            </div>
+        </div>
+        <section class="parcel-panel">
+            <h2>Parcel details</h2>
+            <p id="parcel-details">Click a parcel to view its details.</p>
+        </section>
     </header>
     <main id="map"></main>
 </body>
