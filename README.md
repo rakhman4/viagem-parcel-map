@@ -82,7 +82,7 @@ Přímé API lze ověřit také bez mapy:
 
 ## Co bych řešil s více časem
 
-- Doplnit integrační testy a automaticky je spouštět pomocí GitHub Actions.
-- Omezit opakované dotazy krátkou cache.
-- Zvýraznit celý obrys vybrané parcely pomocí její geometrie.
-- Při dalším vývoji s AI sepsat pravidla projektu do AGENTS.md nebo CLAUDE.md podle použitého nástroje.
+- Doplnit integrační testy a spouštět je v GitHub Actions při každém pushu. Při vývoji s AI by pomohly zachytit chyby v navržených změnách.
+- Dočasně ukládat odpovědi API a omezit opakované dotazy na ČÚZK.
+- Zvýraznit hranici vybrané parcely, aby bylo vidět celý pozemek.
+- Pro další vývoj s AI doplnit AGENTS.md nebo CLAUDE.md se strukturou aplikace, pravidly kódu a příkazy pro spuštění a kontroly.
