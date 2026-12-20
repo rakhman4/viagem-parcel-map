@@ -1,4 +1,11 @@
-const map = L.map("map").setView([50.437, 15.351], 16);
+const areas = {
+  jicin: [50.437, 15.351],
+  holin: [50.451, 15.324],
+  robousy: [50.438, 15.397],
+  popovice: [50.414, 15.369],
+};
+const areaSelect = document.getElementById("area-select");
+const map = L.map("map").setView(areas[areaSelect.value], 16);
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
@@ -24,6 +31,12 @@ function showParcelDetails(message) {
   parcelDetails.textContent = message;
   map.invalidateSize();
 }
+
+areaSelect.addEventListener("change", () => {
+  latestRequest++;
+  showParcelDetails("Click a parcel to view its details.");
+  map.setView(areas[areaSelect.value], 16);
+});
 
 map.on("click", async (event) => {
   const requestId = ++latestRequest;

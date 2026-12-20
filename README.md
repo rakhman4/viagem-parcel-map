@@ -34,6 +34,21 @@ References:
 - [CUZK parcel-viewing service documentation](https://services.cuzk.gov.cz/doc/inspire-cp-view.pdf)
 - [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
 
+## Verified cadastral areas
+
+The area selector provides navigation points for Jičín and three additional cadastral areas in the Jičín district. Selecting an area moves the map to its verified point at zoom 16, clears the previous details, and prevents an earlier pending lookup from restoring them. Click a parcel to load details through the same PHP endpoint.
+
+The live services already cover these areas. The selector is a navigation shortcut; it does not filter or clip parcels to administrative boundaries. The points below are manually chosen locations inside the areas, not calculated cadastral centroids.
+
+| Cadastral area | Code | Navigation point (latitude, longitude) | Sample parcel | Area (m²) |
+| --- | --- | --- | --- | --- |
+| [Jičín](https://vdp.cuzk.gov.cz/vdp/ruian/katastralniuzemi/659541) | 659541 | 50.437, 15.351 | 1171 | 13077 |
+| [Holín](https://vdp.cuzk.gov.cz/vdp/ruian/katastralniuzemi/641243) | 641243 | 50.451, 15.324 | 101/1 | 1593 |
+| [Robousy](https://www.cuzk.gov.cz/Dokument.aspx?AKCE=META%3ASESTAVA%3AMDR002_XSLT%3AWEBCUZK_ID%3A740225) | 740225 | 50.438, 15.397 | 820/102 | 3271 |
+| [Popovice u Jičína](https://cuzk.gov.cz/Dokument.aspx?AKCE=META%3ASESTAVA%3AMDR002_XSLT%3AWEBCUZK_ID%3A725838) | 725838 | 50.414, 15.369 | 92/14 | 11150 |
+
+The sample lookups were checked against the live service on 20 December 2026. Values can change as the source data changes. To repeat a lookup, call `api/parcel.php?lat=LATITUDE&lon=LONGITUDE` using a navigation point above. For a visual check, choose each area, wait for the imagery, then zoom and click inside several parcels.
+
 ## Parcel API
 
 Open [a sample parcel lookup](http://127.0.0.1:8000/api/parcel.php?lat=50.437&lon=15.351) after starting the server. The endpoint accepts `lat` and `lon` as decimal degrees and returns JSON containing `parcelNumber`, `cadastralArea`, and `areaM2`. Area values from CUZK are interpreted as square metres. An unavailable area is returned as `null`.

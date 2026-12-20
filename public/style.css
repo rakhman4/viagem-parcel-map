@@ -34,3 +34,9 @@ p {
     margin-top: 8px;
     white-space: pre-line;
 }
+
+#area-select {
+    margin-top: 8px;
+    font: inherit;
+    max-width: 100%;
+}
