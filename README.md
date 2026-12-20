@@ -52,7 +52,7 @@ Bod se zobrazí po úspěšném načtení údajů. Při novém kliknutí nebo zm
 - **Leaflet 1.9.4** zajišťuje ovládání mapy; **OpenStreetMap** poskytuje podklad.
 - **ČÚZK WMS**, vrstva `CP.CadastralParcel`, poskytuje obrázky hranic a čísel parcel.
 - **ČÚZK WFS** vrací údaje o parcele podle bodu. PHP ověří souřadnice, odešle dotaz a převede potřebné XML údaje na JSON.
-- Backend je v čistém PHP a frontend v běžném JavaScriptu a CSS.
+- Backend je v čistém PHP a frontend v JavaScriptu a CSS.
 
 Data se načítají živě. Odpadá tím stahování a aktualizace místní datové sady; aplikace ale závisí na dostupnosti služeb. Pro zobrazení mapy se načítají obrázky, nikoli celá vektorová data okresu. Nové obrázky parcel se požadují po dokončení posunu mapy.
 
@@ -82,6 +82,7 @@ Přímé API lze ověřit také bez mapy:
 
 ## Co bych řešil s více časem
 
-- Doplnit opakovatelné automatické testy validace, zpracování XML a chování při chybách služby.
-- Omezit opakované dotazy krátkou cache a rušením neaktuálních požadavků.
+- Doplnit integrační testy a automaticky je spouštět pomocí GitHub Actions.
+- Omezit opakované dotazy krátkou cache.
 - Zvýraznit celý obrys vybrané parcely pomocí její geometrie.
+- Při dalším vývoji s AI sepsat pravidla projektu do AGENTS.md nebo CLAUDE.md podle použitého nástroje.
