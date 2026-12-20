@@ -44,8 +44,6 @@ $request = curl_init('https://services.cuzk.gov.cz/wfs/inspire-cp-wfs.asp?' . $q
 curl_setopt_array($request, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_TIMEOUT => 15,
-    // TODO before final delivery: remove this temporary response-size limit.
-    CURLOPT_MAXFILESIZE => 128 * 1024,
 ]);
 
 $response = curl_exec($request);
@@ -56,7 +54,6 @@ if ($response === false || $status !== 200) {
     sendError(502, 'Could not retrieve parcel data from CUZK.');
 }
 
-// Read the XML locally; external documents are not needed.
 libxml_use_internal_errors(true);
 $parcel = simplexml_load_string($response, SimpleXMLElement::class, LIBXML_NONET);
 libxml_clear_errors();
