@@ -1,6 +1,8 @@
 # Mapa parcel v okrese Jičín
 
-Webová aplikace zobrazuje katastrální parcely. Po kliknutí se zobrazí parcelní číslo, katastrální území a výměra v m². Modrý bod označuje místo, ke kterému patří zobrazené údaje.
+Webová aplikace zobrazuje katastrální parcely. Po kliknutí se zobrazí parcelní číslo, katastrální území a výměra v m². M
+
+odrý bod označuje místo, ke kterému patří zobrazené údaje.
 
 ## Spuštění
 
@@ -14,17 +16,27 @@ Databáze, Composer ani instalace balíčků přes npm nejsou potřeba.
 
 V kořenové složce projektu spusťte:
 
-~~~sh
+**macOS a Linux:**
+
+```bash
 php -S 127.0.0.1:8000 -t public
-~~~
+```
+
+**Windows:**
+
+```powershell
+php -S 127.0.0.1:8000 -t public
+```
+
+Pokud PHP ve Windows není v PATH, použijte skutečnou cestu k `php.exe`, například:
+
+```powershell
+& "C:\cesta\k\php.exe" -S 127.0.0.1:8000 -t public
+```
 
 Potom otevřete [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Server ukončíte pomocí Ctrl+C.
 
 Pokud PHP ve Windows není v PATH, použijte skutečnou cestu k `php.exe`, například:
-
-~~~powershell
-& "C:\cesta\k\php\php.exe" -S 127.0.0.1:8000 -t public
-~~~
 
 VS Code Live Server PHP nespouští. Pro mapu i API použijte uvedený PHP server.
 
@@ -34,12 +46,12 @@ Příkazem `php -m` lze ověřit dostupnost rozšíření. Pokud cURL hlásí ch
 
 Výběr nabízí čtyři katastrální území v okrese Jičín:
 
-| Katastrální území | Kód | Ukázkový dotaz |
-| --- | --- | --- |
-| Jičín | 659541 | [Parcela 1171](http://127.0.0.1:8000/api/parcel.php?lat=50.437&lon=15.351) |
-| Holín | 641243 | [Parcela 101/1](http://127.0.0.1:8000/api/parcel.php?lat=50.451&lon=15.324) |
-| Robousy | 740225 | [Parcela 820/102](http://127.0.0.1:8000/api/parcel.php?lat=50.438&lon=15.397) |
-| Popovice u Jičína | 725838 | [Parcela 92/14](http://127.0.0.1:8000/api/parcel.php?lat=50.414&lon=15.369) |
+| Katastrální území | Kód    | Ukázkový dotaz                                                                |
+| ----------------- | ------ | ----------------------------------------------------------------------------- |
+| Jičín             | 659541 | [Parcela 1171](http://127.0.0.1:8000/api/parcel.php?lat=50.437&lon=15.351)    |
+| Holín             | 641243 | [Parcela 101/1](http://127.0.0.1:8000/api/parcel.php?lat=50.451&lon=15.324)   |
+| Robousy           | 740225 | [Parcela 820/102](http://127.0.0.1:8000/api/parcel.php?lat=50.438&lon=15.397) |
+| Popovice u Jičína | 725838 | [Parcela 92/14](http://127.0.0.1:8000/api/parcel.php?lat=50.414&lon=15.369)   |
 
 Výběr přesune mapu na ověřený bod v daném území. Data nejsou omezena hranicí tohoto výběru, takže lze mapu posouvat i jinam.
 
